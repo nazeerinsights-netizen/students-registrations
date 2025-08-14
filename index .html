@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>National Student Talent Challenge - Registration</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+        }
+        .container {
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            width: 100%;
+            max-width: 400px;
+        }
+        h2 {
+            text-align: center;
+            color: #333;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 10px;
+            margin: 8px 0;
+            border: 1px solid #ccc;
+            border-radius: 5px;
+        }
+        button {
+            background: #28a745;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>National Student Talent Challenge</h2>
+        <form id="regForm">
+            <input type="text" name="name" placeholder="Full Name" required>
+            <input type="text" name="school" placeholder="School/College Name" required>
+            <input type="text" name="class" placeholder="Class" required>
+            <input type="tel" name="mobile" placeholder="Mobile Number" required>
+            <button type="submit">Pay ₹99 & Register</button>
+        </form>
+    </div>
+
+    <script>
+        const GAS_URL = "https://script.google.com/macros/s/AKfycbwKj5RjLwtpI5nd3ifzFsJIo_wnAgT_6FzerfRn8pxWoXJu1t_Yd94GtpPLFseV_7Q/exec";
+        const PAYMENT_URL = "upi://pay?pa=9390201220@ybl&pn=National%20student%20talent%20challenge&am=99&cu=INR";
+
+        document.getElementById("regForm").addEventListener("submit", function(e) {
+            e.preventDefault();
+            
+            const formData = new FormData(this);
+            fetch(GAS_URL, { method: "POST", body: formData })
+                .then(res => {
+                    // Open UPI payment link after saving data
+                    window.location.href = PAYMENT_URL;
+                })
+                .catch(err => alert("Error submitting form: " + err));
+        });
+    </script>
+</body>
+</html>
